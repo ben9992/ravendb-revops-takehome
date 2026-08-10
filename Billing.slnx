@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/task-6-deal-engine/">
+    <Project Path="task-6-deal-engine/Billing.Domain/Billing.Domain.csproj" />
+    <Project Path="task-6-deal-engine/DealEngine.Tests/DealEngine.Tests.csproj" />
+    <Project Path="task-6-deal-engine/DealEngine/DealEngine.csproj" />
+  </Folder>
+  <Folder Name="/task-7-revenue-report/">
+    <Project Path="task-7-revenue-report/RevenueReport.Tests/RevenueReport.Tests.csproj" />
+    <Project Path="task-7-revenue-report/RevenueReport/RevenueReport.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+## .NET build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## IDE / tooling
+.vs/
+.idea/
+*.user
+
+## The original brief (their document — no need to ship it back)
+*.pdf
+
+## Local archive artifact
+*.zip
+
+## OS cruft
+Thumbs.db
+.DS_Store
+
+## Personal interview-prep notes (not part of the submission)
+INTERVIEW-PREP.md
+CODE-WALKTHROUGH.md
+QUESTION-BANK.md
+*.local.md
+
+.k1/
+.qodo/

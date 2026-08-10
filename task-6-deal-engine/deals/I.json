@@ -1,0 +1,14 @@
+{
+  "id": "I",
+  "soldBy": "Mara Ortiz",
+  "start": "2026-01-01",
+  "termMonths": 24,
+  "renews": true,
+  "schedule": { "kind": "Upfront" },
+  "subscriptions": [
+    { "product": "Professional", "cores": 6, "capturedPricePerCorePerYear": 1550 }
+  ],
+  "amendments": [
+    { "effective": "2026-10-01", "kind": "AddCores", "cores": 4, "coterm": true }
+  ]
+}

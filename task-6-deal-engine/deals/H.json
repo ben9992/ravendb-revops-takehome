@@ -1,0 +1,12 @@
+{
+  "id": "H",
+  "soldBy": "Dan Levy",
+  "start": "2026-01-01",
+  "termMonths": 12,
+  "renews": true,
+  "schedule": { "kind": "Upfront" },
+  "subscriptions": [
+    { "product": "Professional", "cores": 10, "capturedPricePerCorePerYear": 1550 },
+    { "product": "Enterprise", "cores": 2, "capturedPricePerCorePerYear": 2000 }
+  ]
+}

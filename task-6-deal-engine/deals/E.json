@@ -1,0 +1,11 @@
+{
+  "id": "E",
+  "soldBy": "Mara Ortiz",
+  "start": "2026-01-01",
+  "termMonths": 24,
+  "renews": false,
+  "schedule": { "kind": "Instalments", "instalmentMonths": [0, 8, 16] },
+  "subscriptions": [
+    { "product": "Professional", "cores": 12, "capturedPricePerCorePerYear": 1550 }
+  ]
+}

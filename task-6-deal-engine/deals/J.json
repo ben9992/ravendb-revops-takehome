@@ -1,0 +1,11 @@
+{
+  "id": "J",
+  "soldBy": "Priya Raman",
+  "start": "2026-01-01",
+  "termMonths": 12,
+  "renews": true,
+  "schedule": { "kind": "Upfront" },
+  "subscriptions": [
+    { "product": "Community", "cores": 4, "capturedPricePerCorePerYear": 0 }
+  ]
+}
