@@ -1,0 +1,11 @@
+{
+  "id": "D1",
+  "soldBy": "Priya Raman",
+  "start": "2026-01-01",
+  "termMonths": 12,
+  "renews": true,
+  "schedule": { "kind": "Monthly" },
+  "subscriptions": [
+    { "product": "Professional", "cores": 12, "capturedPricePerCorePerYear": 1550 }
+  ]
+}

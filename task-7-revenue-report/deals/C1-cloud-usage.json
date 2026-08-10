@@ -1,0 +1,11 @@
+{
+  "id": "C1",
+  "soldBy": "Mara Ortiz",
+  "start": "2026-01-01",
+  "termMonths": 12,
+  "renews": true,
+  "schedule": { "kind": "Monthly" },
+  "subscriptions": [
+    { "product": "Cloud", "cores": 12, "capturedPricePerCorePerYear": 1000 }
+  ]
+}

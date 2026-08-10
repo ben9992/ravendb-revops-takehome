@@ -1,0 +1,11 @@
+{
+  "id": "E1",
+  "soldBy": "Mara Ortiz",
+  "start": "2026-01-01",
+  "termMonths": 24,
+  "renews": false,
+  "schedule": { "kind": "Annual" },
+  "subscriptions": [
+    { "product": "Enterprise", "cores": 10, "capturedPricePerCorePerYear": 2000 }
+  ]
+}

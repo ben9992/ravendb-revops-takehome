@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\task-6-deal-engine\Billing.Domain\Billing.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Target the .NET 8 floor the brief allows, but roll forward so the same binary
+         also runs where only a newer runtime is present. -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <!-- Bundle the sample portfolio so the report runs with no file argument, exactly as the
+       brief invokes it (only the today and period flags). -->
+  <ItemGroup>
+    <None Include="..\deals\*.json" LinkBase="deals" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
