@@ -24,7 +24,7 @@ detail; this page is the map.
 
 ```bash
 dotnet build          # all 5 projects
-dotnet test           # 106 tests (61 for T6, 45 for T7)
+dotnet test           # 108 tests (62 for T6, 46 for T7)
 ```
 
 ## Run the code tasks
@@ -86,6 +86,7 @@ Each task README states its own in full; the load-bearing ones:
 
 In-memory only; no persistence, network, auth, or UI. Non-co-termed amendments and mid-term
 quantity reductions are rejected loudly rather than half-modelled. Multi-product deals are
-supported; a multi-product deal that *also* has a mid-term amendment, and Cloud mixed with a
+supported; a deal with more than one subscription line that *also* has a mid-term amendment
+(the amendment is priced off one line, so the target would be ambiguous), and Cloud mixed with a
 licence in one deal, are rejected. Tests target the parts where being wrong costs money, not
 coverage.

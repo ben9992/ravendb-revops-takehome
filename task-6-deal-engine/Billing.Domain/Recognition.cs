@@ -48,12 +48,13 @@ public static class RevenueRecognizer
             return billed == 0 ? [] : [new RecognitionSlice(Product.Cloud, billed, RiskClass.AtRisk)];
         }
 
-        // A co-termed amendment targets the deal's single product; a multi-product deal
-        // therefore cannot also carry amendments.
-        if (products.Count > 1 && deal.Amendments.Count > 0)
+        // An amendment is priced off a single subscription line, so a multi-line deal makes the
+        // target ambiguous. Same predicate as DealEvaluator.Validate — one rule, one shape, so the
+        // two cannot drift apart and disagree about which deals are representable.
+        if (deal.Subscriptions.Count > 1 && deal.Amendments.Count > 0)
         {
             throw new NotSupportedException(
-                $"Deal {deal.Id}: multi-product deals with mid-term amendments are out of scope.");
+                $"Deal {deal.Id}: amendments are only modelled on a single-subscription deal.");
         }
 
         var slices = new List<RecognitionSlice>();

@@ -149,8 +149,11 @@ COMMITTED vs AT RISK (revenue)
   date to the shared end date (Committed while inside the term), and fold into the renewal
   (At-risk) alongside the base cores.
 - **Multiple products in one deal are recognised and billed per product** (scenario H): each line
-  earns and collects on its own product. The one exclusion is a multi-product deal that *also*
-  has a mid-term amendment — rejected loudly, since an amendment targets a single product.
+  earns and collects on its own product. The one exclusion is a deal with more than one
+  subscription line that *also* has a mid-term amendment — rejected loudly, because the amendment
+  is priced off a single line, so its target would be ambiguous. The recogniser uses the **same
+  predicate** as `DealEvaluator.Validate`, so the two cannot drift apart about which deals are
+  representable.
 - **Cloud is never mixed with a licence in one deal** — rejected loudly.
 - **Only the first renewal is projected** (consistent with Task 6). A period beyond the first
   renewal shows no further renewal revenue.
@@ -158,7 +161,7 @@ COMMITTED vs AT RISK (revenue)
 
 ## Tests
 
-45 tests in `RevenueReport.Tests` (run `dotnet test task-7-revenue-report/RevenueReport.Tests`),
+46 tests in `RevenueReport.Tests` (run `dotnet test task-7-revenue-report/RevenueReport.Tests`),
 each checking cash / revenue / committed / at-risk separately: period parsing (any quarter or FY; `q5-2026`, malformed dates, and bad specs rejected);
 a standard quarter including only charges inside it; a full fiscal year; monthly deals spread across
 the term; multi-year prepaid (cash up front, revenue over several years); non-renewing deals stopping

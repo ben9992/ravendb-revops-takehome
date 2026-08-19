@@ -123,6 +123,27 @@ public class RevenueTests
         Assert.Throws<NotSupportedException>(() => RevenueRecognizer.Recognize(deal, Period.Parse("q3-2026")));
     }
 
+    [Fact]
+    public void Multi_subscription_deal_with_an_amendment_is_rejected_even_at_one_product()
+    {
+        // Two lines of the SAME product at different prices, plus an amendment. The amendment is
+        // priced off the first line, so the target is ambiguous — and the deal engine already
+        // rejects this. The recogniser must reject exactly the same shape, or the two disagree
+        // about which deals are representable.
+        var deal = Term(Product.Professional, 12, 1550m, 12, ScheduleKind.Upfront, true) with
+        {
+            Subscriptions =
+            [
+                new Subscription { Product = Product.Professional, Cores = 6, CapturedPricePerCorePerYear = 1550m },
+                new Subscription { Product = Product.Professional, Cores = 4, CapturedPricePerCorePerYear = 1200m },
+            ],
+            Amendments = [new Amendment { Effective = new DateOnly(2026, 5, 1), Kind = AmendmentKind.AddCores, Cores = 2, Coterm = true }],
+        };
+
+        Assert.Throws<NotSupportedException>(() => RevenueRecognizer.Recognize(deal, Period.Parse("q3-2026")));
+        Assert.Throws<NotSupportedException>(() => DealEvaluator.Evaluate(deal));
+    }
+
     // ---- portfolio aggregation against the committed sample files ----
 
     private static PeriodReport Report(string period)
